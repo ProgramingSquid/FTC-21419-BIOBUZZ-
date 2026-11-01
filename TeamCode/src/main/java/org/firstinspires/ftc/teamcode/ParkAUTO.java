@@ -25,8 +25,8 @@ public class ParkAUTO extends LinearOpMode {
 
         while (opModeIsActive())
         {
-            if(runtime.seconds() < 0.6f)
-                driveController.moveRobot(0.6f, 0,0);
+            if(runtime.seconds() < 0.5f)
+                driveController.moveRobot(-0.6f, 0,0);
             else
                 break;
         }

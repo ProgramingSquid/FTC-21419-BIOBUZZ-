@@ -5,9 +5,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 public class RobotUtility {
 // TELEOP Drive Settings______________________________________________________________________________
-    public static final float DEFAULT_SPEED_COEF = 0.5f;
-    public static final float SLOW_SPEED_COEF = 0.25f;
+    public static final float DEFAULT_SPEED_COEF = 0.7f;
+    public static final float SLOW_SPEED_COEF = 0.3f;
     public static final float FAST_SPEED_COEF = 1.0f;
+    public static final float Shoot_Power = 0.63f;
+
 
 //DRIVE MOTORS ____________________________________________________________________________________________
     public static final MotorDefinition FRONT_LEFT_MOTOR = new MotorDefinition(
@@ -44,7 +46,7 @@ public class RobotUtility {
     public static final MotorDefinition SHOOT_MOTOR = new MotorDefinition(
             "shoot",
             DcMotor.Direction.FORWARD,
-            false
+            true
     );
 //AUTO Settings _____________________________________________________________________________________________________
     public static final String DEFAULT_WEBCAM_NAME = "Webcam 1";

@@ -34,25 +34,25 @@ public class LinearOpModeDelegatedController extends LinearOpMode {
             driveController.printHeader(telemetry);
             driveController.printMotorPowerInfo(telemetry);
 
-            if(gamepad1.aWasReleased())
+            if(gamepad2.yWasReleased())
                 activateFlywheel = !activateFlywheel;
 
             if(activateFlywheel)
-                hardware.shootMotor.setVelocity(0.55f * hardware.shootMotorMaxTicks);
+                hardware.shootMotor.setVelocity(RobotUtility.Shoot_Power * hardware.shootMotorMaxTicks);
             else
                 hardware.shootMotor.setVelocity(0f);
 
-            if(gamepad1.left_trigger_pressed) //Front Intake
+            if(gamepad2.left_trigger_pressed) //Front Intake
                 hardware.intakeMotor.setVelocity(0.4f  * hardware.intakeMotorMaxTicks);
-            else if (gamepad1.dpad_down)
+            else if (gamepad2.left_bumper)
                 hardware.intakeMotor.setVelocity(-0.4f * hardware.intakeMotorMaxTicks);
             else
                 hardware.intakeMotor.setVelocity(0f);
 
 
-            if(gamepad1.right_trigger_pressed) //Middle Intake
+            if(gamepad2.right_trigger_pressed) //Middle Intake
                 hardware.intakeStage2.setVelocity(0.6f  * hardware.intake2MotorMaxTicks);
-            else if(gamepad1.dpad_down)
+            else if(gamepad2.right_bumper)
                 hardware.intakeStage2.setVelocity(-0.6f  * hardware.intake2MotorMaxTicks);
             else
                 hardware.intakeStage2.setVelocity(0f);

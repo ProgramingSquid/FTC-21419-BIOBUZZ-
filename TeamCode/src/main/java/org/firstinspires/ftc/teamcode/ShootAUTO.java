@@ -26,10 +26,10 @@ public class ShootAUTO extends LinearOpMode {
         {
             hardware.shootMotor.setVelocity(RobotUtility.Shoot_Power * hardware.shootMotorMaxTicks);
 
-            if (runtime.seconds() < 27f){
+            if (runtime.seconds() < 15f){
                 driveController.moveRobot(0f, 0,0);
-                hardware.intakeMotor.setVelocity(0.5f  * hardware.intakeMotorMaxTicks);
-                hardware.intakeStage2.setVelocity(0.6f  * hardware.intake2MotorMaxTicks);
+                hardware.intakeMotor.setVelocity(RobotUtility.FRONT_INTAKE_POWER  * hardware.intakeMotorMaxTicks);
+                hardware.intakeStage2.setVelocity(RobotUtility.MIDDLE_INTAKE_POWER  * hardware.intake2MotorMaxTicks);
             }
             else
                 break;

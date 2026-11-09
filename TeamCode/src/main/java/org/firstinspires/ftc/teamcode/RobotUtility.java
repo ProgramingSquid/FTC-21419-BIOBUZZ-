@@ -9,6 +9,8 @@ public class RobotUtility {
     public static final float SLOW_SPEED_COEF = 0.3f;
     public static final float FAST_SPEED_COEF = 1.0f;
     public static final float Shoot_Power = 0.63f;
+    public static final float FRONT_INTAKE_POWER = 0.4f;
+    public static final float MIDDLE_INTAKE_POWER = 0.6f;
 
 
 //DRIVE MOTORS ____________________________________________________________________________________________

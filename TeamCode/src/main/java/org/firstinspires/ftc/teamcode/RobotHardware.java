@@ -15,13 +15,12 @@ public final class RobotHardware {
     public final DcMotorEx rightBackMotor;
     public final DcMotorEx intakeMotor;
 
-    public final DcMotorEx  shootMotor;
+    public final Servo intakeGate;
 
-    public final DcMotorEx intakeStage2;
+    public final DcMotorEx  shootMotor;
 
     public final double driveMotorMaxTicks;
     public final double intakeMotorMaxTicks;
-    public final double intake2MotorMaxTicks;
 
     public final double shootMotorMaxTicks;
 
@@ -37,7 +36,9 @@ public final class RobotHardware {
         rightBackMotor  = RobotUtility.BACK_RIGHT_MOTOR.configure(hardwareMap);
 
         intakeMotor = RobotUtility.INTAKE_MOTOR.configure(hardwareMap);
-        intakeStage2 = RobotUtility.INTAKE_MOTOR2.configure(hardwareMap);
+
+        intakeGate = hardwareMap.get(Servo.class, RobotUtility.INTAKE_GATE);
+        intakeGate.setDirection(Servo.Direction.FORWARD);
 
         shootMotor = RobotUtility.SHOOT_MOTOR.configure(hardwareMap);
 
@@ -49,7 +50,6 @@ public final class RobotHardware {
         driveMotorMaxTicks = leftFrontMotor.getMotorType().getAchieveableMaxTicksPerSecond();
 
         intakeMotorMaxTicks = intakeMotor.getMotorType().getAchieveableMaxTicksPerSecond();
-        intake2MotorMaxTicks = intakeStage2.getMotorType().getAchieveableMaxTicksPerSecond();
         shootMotorMaxTicks = shootMotor.getMotorType().getAchieveableMaxTicksPerSecond();
 
 

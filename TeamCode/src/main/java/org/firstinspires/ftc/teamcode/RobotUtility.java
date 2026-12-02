@@ -40,11 +40,9 @@ public class RobotUtility {
             DcMotor.Direction.REVERSE,
             false
     );
-    public static final MotorDefinition INTAKE_MOTOR2 = new MotorDefinition(
-            "intake-2",
-            DcMotor.Direction.FORWARD,
-            false
-    );
+    public static final String INTAKE_GATE = "Intake_Gate_Servo";
+    public static final float gate_restAngle = 35f / 360f; //Divide by 360 because the API expects a percentage
+    public static final float gate_activeAngle = 60f / 360f;
     public static final MotorDefinition SHOOT_MOTOR = new MotorDefinition(
             "shoot",
             DcMotor.Direction.FORWARD,

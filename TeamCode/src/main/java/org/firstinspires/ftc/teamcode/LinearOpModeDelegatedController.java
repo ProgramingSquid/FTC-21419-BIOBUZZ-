@@ -25,6 +25,7 @@ public class LinearOpModeDelegatedController extends LinearOpMode {
         waitForStart();
         runtime.reset();
 
+        hardware.intakeGate.setPosition(RobotUtility.gate_restAngle);
 
         while (opModeIsActive()) {
             telemetry.addData("Status", "Run Time: " + runtime.toString());
@@ -52,11 +53,9 @@ public class LinearOpModeDelegatedController extends LinearOpMode {
 
 
             if(gamepad2.right_trigger_pressed) //Middle Intake
-                hardware.intakeStage2.setVelocity(RobotUtility.MIDDLE_INTAKE_POWER * hardware.intake2MotorMaxTicks);
-            else if(gamepad2.right_bumper)
-                hardware.intakeStage2.setVelocity(-RobotUtility.MIDDLE_INTAKE_POWER * hardware.intake2MotorMaxTicks);
+                hardware.intakeGate.setPosition(RobotUtility.gate_activeAngle);
             else
-                hardware.intakeStage2.setVelocity(0f);
+                hardware.intakeGate.setPosition(RobotUtility.gate_restAngle);
 
             telemetry.update();
         }

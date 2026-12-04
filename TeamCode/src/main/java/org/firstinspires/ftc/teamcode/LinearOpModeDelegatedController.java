@@ -50,14 +50,20 @@ public class LinearOpModeDelegatedController extends LinearOpMode {
             else
                 hardware.intakeMotor.setVelocity(0f);
 
+            if(gamepad2.a)
+                hardware.shootGateServo.setPosition(RobotUtility.gateBlockAngle);
+            else
+                hardware.shootGateServo.setPosition(RobotUtility.gateRestAngle);
 
-            if(gamepad2.right_trigger_pressed) //Middle Intake
+            if(gamepad2.right_trigger_pressed)
                 hardware.intakeStage2.setVelocity(RobotUtility.MIDDLE_INTAKE_POWER * hardware.intake2MotorMaxTicks);
             else if(gamepad2.right_bumper)
                 hardware.intakeStage2.setVelocity(-RobotUtility.MIDDLE_INTAKE_POWER * hardware.intake2MotorMaxTicks);
-            else
+            else{
                 hardware.intakeStage2.setVelocity(0f);
+            }
 
+            telemetry.addLine("Servo: " +  hardware.shootGateServo.getPosition() + "@" +  hardware.shootGateServo.getDirection());
             telemetry.update();
         }
     }

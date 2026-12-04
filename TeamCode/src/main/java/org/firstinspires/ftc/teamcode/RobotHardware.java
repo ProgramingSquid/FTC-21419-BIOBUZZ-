@@ -19,6 +19,8 @@ public final class RobotHardware {
 
     public final DcMotorEx intakeStage2;
 
+    public final Servo shootGateServo;
+
     public final double driveMotorMaxTicks;
     public final double intakeMotorMaxTicks;
     public final double intake2MotorMaxTicks;
@@ -39,7 +41,11 @@ public final class RobotHardware {
         intakeMotor = RobotUtility.INTAKE_MOTOR.configure(hardwareMap);
         intakeStage2 = RobotUtility.INTAKE_MOTOR2.configure(hardwareMap);
 
+        shootGateServo = hardwareMap.get(Servo.class, RobotUtility.SHOOT_GATE);
+        shootGateServo.setPosition(RobotUtility.gateRestAngle);
+
         shootMotor = RobotUtility.SHOOT_MOTOR.configure(hardwareMap);
+
 
         //Assign and store max ticks per second for the motors/encoders, so that inside the op modes
         //we don't need to type out "leftFrontMotor.getMotorType().getAchieveableMaxTicksPerSecond()"
